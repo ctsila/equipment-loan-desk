@@ -80,7 +80,7 @@ sudo python3 tools/backend_evidence.py restore
 sudo python3 tools/backend_evidence.py verify
 ```
 
-Each phase saves its commands and results in `evidence-backend`. The screenshots in this repository were captured from the Linux VM console. The backend check compared all five complete API objects, confirmed both later IDs returned 404 and retained the original decline comments.
+Each phase saves its commands and results in `local-evidence/backend`. The recorded run and screenshots in `evidence-backend` were captured from the Linux VM console. The backend check compared all five complete API objects, confirmed both later IDs returned 404 and retained the original decline comments.
 
 ## Practical Works 5 and 6
 

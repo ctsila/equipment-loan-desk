@@ -5,7 +5,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
-import hashlib
 import json
 import shlex
 import subprocess
@@ -13,7 +12,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT/'evidence-backend'
+OUTPUT = ROOT/'local-evidence'/'backend'
 IMAGE = 'it-equipment-desk:pw78'
 
 
@@ -39,7 +38,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('phase', choices=['prepare', 'backup', 'empty', 'restore', 'verify'])
     args = parser.parse_args()
-    OUTPUT.mkdir(exist_ok=True)
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     original = json.loads((ROOT/'runs/browser-01/experiment.json').read_text())
     path = OUTPUT/'review.json'
     state = json.loads(path.read_text()) if path.exists() else {}
