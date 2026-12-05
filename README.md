@@ -63,6 +63,25 @@ The recorded demonstration used the form for every creation and the review queue
 
 The record-count heading and visible request IDs were added so screenshots can be matched to the API evidence. The five recovered records are the contents of the earlier snapshot. More frequent snapshots would shorten the potential loss window. This run tests loss of the working volume while the separate backup directory remains accessible.
 
+### Additional backend screenshots
+
+The revised report includes the matching university title page and four further VM screenshots of backup creation, an empty store, restoration, and database/API verification. The [backend evidence](evidence-backend/) records an additional check with the same five original requests. Its new SQL dump has the same SHA-256 as the original snapshot. The recovery-time and data-loss measurements in the report refer to the original complete browser experiment.
+
+To reproduce this additional check, first run the experiment with an explicit output directory. The commands below then stop that run's service to free port 8080 and perform the backend steps in new volumes.
+
+```sh
+sudo python3 tools/recovery_demo.py --output runs/browser-01
+container=$(python3 -c 'import json; print(json.load(open("runs/browser-01/experiment.json"))["containers"]["restored"])')
+sudo docker stop "$container"
+sudo python3 tools/backend_evidence.py prepare
+sudo python3 tools/backend_evidence.py backup
+sudo python3 tools/backend_evidence.py empty
+sudo python3 tools/backend_evidence.py restore
+sudo python3 tools/backend_evidence.py verify
+```
+
+Each phase saves its commands and results in `evidence-backend`. The screenshots in this repository were captured from the Linux VM console. The backend check compared all five complete API objects, confirmed both later IDs returned 404 and retained the original decline comments.
+
 ## Practical Works 5 and 6
 
 A small internal request portal for mice, second monitors, keyboards and USB flash drives. An employee sends a request to their direct manager. After manager approval it goes to the IT team for the employee’s office. The manager or IT can decline at their step by giving a reason that the employee can see. This prototype uses two fictional companies and synthetic accounts for Cloud Computing Practical Works 5 and 6.

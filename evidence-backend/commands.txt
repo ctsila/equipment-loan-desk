@@ -1,0 +1,46 @@
+$ docker run --rm --user 0 --mount source=itdesk78-review-20261205191737-source,target=/data --mount type=bind,src=/home/student/it-desk-pw78/runs/browser-01/backups,target=/backup it-equipment-desk:pw78 python tools/snapshot.py restore /backup/equipment.sql /data/requests.sqlite
+{
+  "restored_utc": "2026-12-05T19:17:38.206760+00:00",
+  "record_count": 5,
+  "sha256_verified": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+  "integrity_check": "ok",
+  "destination": "/data/requests.sqlite"
+}
+
+$ docker run --rm --user 0 --mount source=itdesk78-review-20261205191737-source,target=/data --mount type=bind,src=/home/student/it-desk-pw78/evidence-backend/backup,target=/backup it-equipment-desk:pw78 python tools/snapshot.py backup /data/requests.sqlite /backup/equipment.sql
+{
+  "format": "SQLite SQL dump",
+  "snapshot_utc": "2026-12-05T19:17:38.863258+00:00",
+  "backup_completed_utc": "2026-12-05T19:17:38.867486+00:00",
+  "source": "/data/requests.sqlite",
+  "bytes": 2310,
+  "sha256": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+  "record_count": 5,
+  "request_ids": [
+    "0d2f9aaa3b074bbe93870809beca23aa",
+    "786686192928454c9ea9a37a55976e4a",
+    "96d1dc4070e544c799d367f75065f14e",
+    "97901eb0ecff45bc9fcb5ad63d273c43",
+    "af85ccd61a4e45b387029fbeb70aa27a"
+  ]
+}
+
+$ docker run --rm --user 0 --mount source=itdesk78-review-20261205191737-empty,target=/data it-equipment-desk:pw78 python -c 'from service import Store; s=Store("/data/requests.sqlite"); import sqlite3; db=sqlite3.connect(s.path); print("Requests in the new empty store:",db.execute("SELECT COUNT(*) FROM requests").fetchone()[0])'
+Requests in the new empty store: 0
+
+$ docker run --rm --user 0 --mount source=itdesk78-review-20261205191737-restored,target=/data --mount type=bind,src=/home/student/it-desk-pw78/evidence-backend/backup,target=/backup it-equipment-desk:pw78 python tools/snapshot.py restore /backup/equipment.sql /data/requests.sqlite
+{
+  "restored_utc": "2026-12-05T19:19:16.819855+00:00",
+  "record_count": 5,
+  "sha256_verified": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+  "integrity_check": "ok",
+  "destination": "/data/requests.sqlite"
+}
+
+$ docker run --rm --user 0 --mount source=itdesk78-review-20261205191737-restored,target=/data it-equipment-desk:pw78 python -c 'import sqlite3; db=sqlite3.connect("/data/requests.sqlite"); print("SQLite integrity:",db.execute("PRAGMA integrity_check").fetchone()[0]); print("Restored requests:",db.execute("SELECT COUNT(*) FROM requests").fetchone()[0])'
+SQLite integrity: ok
+Restored requests: 5
+
+$ docker run --detach --name itdesk78-review-20261205191737-restored-app --publish 8080:8080 --mount source=itdesk78-review-20261205191737-restored,target=/data it-equipment-desk:pw78
+6e03fdac438f671a0ba1b05c1aa4394cf4f0ed6eef666b162eed080b2df72359
+
