@@ -1,5 +1,70 @@
 # IT Equipment Desk
 
+## Practical Works 7 and 8
+
+This branch adds a backup and recovery experiment to the equipment request service from Practical Works 5 and 6. The employee form, manager review, local IT review and required decline comments use the same service and account rules.
+
+The measured run recovered all five original requests with their full contents and decline comments. It lost the two requests entered after the snapshot and accepted a new request after recovery. Recovery took **22.619734 seconds** against an RTO of **300 seconds**. The potential data loss window was **0.540953 seconds** against an RPO of **900 seconds**. The objectives were set before the run.
+
+- [Combined PDF report](reports/CC_PW7-8_IT_Equipment_Desk_Sila_N4250c.pdf)
+- [Complete recorded experiment](evidence-pw78/experiment.json)
+- [Browser actions and screenshots](evidence-pw78/)
+- [Actual SQL backup](evidence-pw78/backup/equipment.sql) and [manifest](evidence-pw78/backup/equipment.json)
+
+### Reproduce the complete experiment
+
+Use a Linux host or VM with Docker and Python 3.10 or newer. If Docker requires elevated access, run the last command with sudo. Make sure port 8080 is available.
+
+```sh
+git clone --branch lab7-8-recovery https://github.com/ctsila/equipment-loan-desk.git
+cd equipment-loan-desk
+docker pull python:3.12-slim
+sudo python3 tools/recovery_demo.py
+```
+
+The script builds the Docker image, creates fresh volumes with a unique run name, submits five requests through the API, makes the backup, submits two more, switches to an empty volume, restores into another fresh volume, compares the five recovered records and verifies a new write and read. Output is stored in a new `runs/<UTC timestamp>/` directory. `commands.txt` contains the exact Docker commands and output. `experiment.json` contains the original records, later records, verification responses and timings. The `backups` directory is outside the working Docker volume.
+
+R01 is approved, R02 is declined by the manager with a comment, R03 is declined by IT with a comment, R04 awaits IT and R05 awaits the manager. R06 and R07 are created after the backup. R08 is created after recovery. Every request belongs to Maya Lim under Horizon's Plus plan. At most four requests are open before the failure, within the existing five-request allowance.
+
+### Backup and recovery commands
+
+These are the commands used by the runner. Replace the variable values with the paths and volume names shown in your `experiment.json`.
+
+```sh
+image=it-equipment-desk:pw78
+live_volume=YOUR_RUN_live_data_volume
+restored_volume=YOUR_RUN_fresh_restored_data_volume
+backup_directory=/absolute/path/to/YOUR_RUN/backups
+mkdir -p "$backup_directory"
+
+docker run --rm --user 0 \
+  --mount "source=$live_volume,target=/source,readonly" \
+  --mount "type=bind,src=$backup_directory,target=/backup" \
+  "$image" python tools/snapshot.py backup \
+  /source/requests.sqlite /backup/equipment.sql
+
+docker run --rm --user 0 \
+  --mount "source=$restored_volume,target=/data" \
+  --mount "type=bind,src=$backup_directory,target=/backup,readonly" \
+  "$image" python tools/snapshot.py restore \
+  /backup/equipment.sql /data/requests.sqlite
+
+docker run --detach --name recovered-desk --publish 127.0.0.1:8080:8080 \
+  --mount "source=$restored_volume,target=/data" "$image"
+```
+
+The backup uses SQLite's backup API to take a consistent in-memory snapshot, then exports the snapshot as SQL. Its manifest records the snapshot time, five IDs, byte count and SHA-256. Restoration checks the hash, loads the SQL into a clean database, runs `PRAGMA integrity_check` and compares the IDs with the manifest. The helper gives the database to the service user, UID 10001.
+
+For the failure demonstration, the runner stops the live container and starts the same image with a new empty volume. It then stops that empty instance and restores into a third, fresh volume. All seven old IDs return 404 in the empty instance. After restoration, R01-R05 match every saved API field and R06-R07 return 404. The recovery timer starts just before stopping the live container and ends after a new record has been created and read successfully. It uses a monotonic clock. The loss window is failure UTC minus snapshot UTC.
+
+### Take browser screenshots at the checkpoints
+
+The recorded demonstration used the form for every creation and the review queues for approvals and declines. To pause a fresh run for that workflow, use `sudo python3 tools/recovery_demo.py --serve` and open the service on port 8080. A local checkpoint API is available on port 8764. `GET /fixtures` returns the test inputs. Use `POST /backup` after the first five records and their decisions, `POST /seven` after R06-R07, `POST /failure`, and `POST /restore`. Create R08 in the recovered service, then call `POST /finish` with `{"id":"R08_REQUEST_ID"}`. `GET /state` returns the saved results. The service account switcher lets you demonstrate Maya, Riley and Horizon's Singapore IT.
+
+The record-count heading and visible request IDs were added so screenshots can be matched to the API evidence. The five recovered records are the contents of the earlier snapshot. More frequent snapshots would shorten the potential loss window. This run tests loss of the working volume while the separate backup directory remains accessible.
+
+## Practical Works 5 and 6
+
 A small internal request portal for mice, second monitors, keyboards and USB flash drives. An employee sends a request to their direct manager. After manager approval it goes to the IT team for the employee’s office. The manager or IT can decline at their step by giving a reason that the employee can see. This prototype uses two fictional companies and synthetic accounts for Cloud Computing Practical Works 5 and 6.
 
 - [Lab 5 design](docs/DESIGN.md)

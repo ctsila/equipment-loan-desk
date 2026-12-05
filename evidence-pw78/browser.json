@@ -1,0 +1,503 @@
+{
+  "url": "http://127.0.0.1:18766/",
+  "page_errors": [],
+  "actions": [
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Second monitor",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R01 - I need a second screen to compare support tickets with system logs."
+      },
+      "response": {
+        "id": "0d2f9aaa3b074bbe93870809beca23aa",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Second monitor",
+        "reason": "R01 - I need a second screen to compare support tickets with system logs.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/0d2f9aaa3b074bbe93870809beca23aa/decision",
+      "http": 200,
+      "request": {
+        "decision": "approve"
+      },
+      "response": {
+        "id": "0d2f9aaa3b074bbe93870809beca23aa",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Second monitor",
+        "reason": "R01 - I need a second screen to compare support tickets with system logs.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "pending_it",
+        "manager_decision": "approve",
+        "manager_at": "2026-12-05T18:47:01+00:00",
+        "manager_note": "",
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/0d2f9aaa3b074bbe93870809beca23aa/decision",
+      "http": 200,
+      "request": {
+        "decision": "approve"
+      },
+      "response": {
+        "id": "0d2f9aaa3b074bbe93870809beca23aa",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Second monitor",
+        "reason": "R01 - I need a second screen to compare support tickets with system logs.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "approved",
+        "manager_decision": "approve",
+        "manager_at": "2026-12-05T18:47:01+00:00",
+        "manager_note": "",
+        "it_decision": "approve",
+        "it_at": "2026-12-05T18:47:01+00:00",
+        "it_note": "",
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Keyboard",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R02 - Some keys stick while I type updates into the support ticket system."
+      },
+      "response": {
+        "id": "786686192928454c9ea9a37a55976e4a",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Keyboard",
+        "reason": "R02 - Some keys stick while I type updates into the support ticket system.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/786686192928454c9ea9a37a55976e4a/decision",
+      "http": 200,
+      "request": {
+        "decision": "reject",
+        "note": "The current keyboard can be repaired by the service desk."
+      },
+      "response": {
+        "id": "786686192928454c9ea9a37a55976e4a",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Keyboard",
+        "reason": "R02 - Some keys stick while I type updates into the support ticket system.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "rejected",
+        "manager_decision": "reject",
+        "manager_at": "2026-12-05T18:47:01+00:00",
+        "manager_note": "The current keyboard can be repaired by the service desk.",
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "USB flash drive",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R03 - I need removable storage for diagnostic exports during field support."
+      },
+      "response": {
+        "id": "af85ccd61a4e45b387029fbeb70aa27a",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "USB flash drive",
+        "reason": "R03 - I need removable storage for diagnostic exports during field support.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/af85ccd61a4e45b387029fbeb70aa27a/decision",
+      "http": 200,
+      "request": {
+        "decision": "approve"
+      },
+      "response": {
+        "id": "af85ccd61a4e45b387029fbeb70aa27a",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "USB flash drive",
+        "reason": "R03 - I need removable storage for diagnostic exports during field support.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "pending_it",
+        "manager_decision": "approve",
+        "manager_at": "2026-12-05T18:47:01+00:00",
+        "manager_note": "",
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/af85ccd61a4e45b387029fbeb70aa27a/decision",
+      "http": 200,
+      "request": {
+        "decision": "reject",
+        "note": "This office requires an encrypted USB drive from the approved catalogue."
+      },
+      "response": {
+        "id": "af85ccd61a4e45b387029fbeb70aa27a",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "USB flash drive",
+        "reason": "R03 - I need removable storage for diagnostic exports during field support.",
+        "created_at": "2026-12-05T18:47:01+00:00",
+        "status": "rejected",
+        "manager_decision": "approve",
+        "manager_at": "2026-12-05T18:47:01+00:00",
+        "manager_note": "",
+        "it_decision": "reject",
+        "it_at": "2026-12-05T18:47:02+00:00",
+        "it_note": "This office requires an encrypted USB drive from the approved catalogue.",
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Mouse",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R04 - My current mouse loses its connection during remote support sessions."
+      },
+      "response": {
+        "id": "97901eb0ecff45bc9fcb5ad63d273c43",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Mouse",
+        "reason": "R04 - My current mouse loses its connection during remote support sessions.",
+        "created_at": "2026-12-05T18:47:02+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests/97901eb0ecff45bc9fcb5ad63d273c43/decision",
+      "http": 200,
+      "request": {
+        "decision": "approve"
+      },
+      "response": {
+        "id": "97901eb0ecff45bc9fcb5ad63d273c43",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Mouse",
+        "reason": "R04 - My current mouse loses its connection during remote support sessions.",
+        "created_at": "2026-12-05T18:47:02+00:00",
+        "status": "pending_it",
+        "manager_decision": "approve",
+        "manager_at": "2026-12-05T18:47:02+00:00",
+        "manager_note": "",
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Second monitor",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R05 - I need an additional screen at the shared workstation in the support room."
+      },
+      "response": {
+        "id": "96d1dc4070e544c799d367f75065f14e",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Second monitor",
+        "reason": "R05 - I need an additional screen at the shared workstation in the support room.",
+        "created_at": "2026-12-05T18:47:02+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "checkpoint": "backup",
+      "response": {
+        "format": "SQLite SQL dump",
+        "snapshot_utc": "2026-12-05T18:47:02.934704+00:00",
+        "backup_completed_utc": "2026-12-05T18:47:02.938858+00:00",
+        "source": "/source/requests.sqlite",
+        "bytes": 2310,
+        "sha256": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+        "record_count": 5,
+        "request_ids": [
+          "0d2f9aaa3b074bbe93870809beca23aa",
+          "786686192928454c9ea9a37a55976e4a",
+          "96d1dc4070e544c799d367f75065f14e",
+          "97901eb0ecff45bc9fcb5ad63d273c43",
+          "af85ccd61a4e45b387029fbeb70aa27a"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Keyboard",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R06 - I need a compact keyboard for the temporary training workstation."
+      },
+      "response": {
+        "id": "fad04f8a9c1744b78bb0d834f9545c11",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Keyboard",
+        "reason": "R06 - I need a compact keyboard for the temporary training workstation.",
+        "created_at": "2026-12-05T18:47:03+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Mouse",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R07 - I need a replacement mouse for the equipment testing desk."
+      },
+      "response": {
+        "id": "874a258edad14384a8b338263ca2e7ff",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Mouse",
+        "reason": "R07 - I need a replacement mouse for the equipment testing desk.",
+        "created_at": "2026-12-05T18:47:03+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "checkpoint": "seven",
+      "response": {
+        "records": 7,
+        "open_requests": 4
+      }
+    },
+    {
+      "checkpoint": "failure",
+      "response": {
+        "records": 0,
+        "failure_started_utc": "2026-12-05T18:47:03.475657+00:00"
+      }
+    },
+    {
+      "checkpoint": "restore",
+      "response": {
+        "records": 5,
+        "contents_match": true,
+        "later_records_absent": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/v1/requests",
+      "http": 201,
+      "request": {
+        "equipment": "Keyboard",
+        "employee_name": "Maya Lim",
+        "employee_id": "B201",
+        "office": "Singapore",
+        "reason": "R08 - I need a keyboard to finish setting up the new support workstation."
+      },
+      "response": {
+        "id": "a7941384d2e54f16aa375bdb4cbb3382",
+        "tenant_id": "B",
+        "employee_id": "B201",
+        "employee_name": "Maya Lim",
+        "manager_id": "BM01",
+        "office": "Singapore",
+        "equipment": "Keyboard",
+        "reason": "R08 - I need a keyboard to finish setting up the new support workstation.",
+        "created_at": "2026-12-05T18:47:26+00:00",
+        "status": "pending_manager",
+        "manager_decision": null,
+        "manager_at": null,
+        "manager_note": null,
+        "it_decision": null,
+        "it_at": null,
+        "it_note": null,
+        "manager_name": "Riley Chen",
+        "it_team": "Singapore IT",
+        "region": "Asia"
+      }
+    },
+    {
+      "checkpoint": "finish",
+      "response": {
+        "recovery_time_seconds": 22.619734,
+        "potential_data_loss_window_seconds": 0.540953,
+        "records_before_failure": 7,
+        "originals_recovered": 5,
+        "lost_records": 2,
+        "new_records_verified": 1,
+        "records_after_new_write": 6,
+        "rto_objective_seconds": 300,
+        "rpo_objective_seconds": 900,
+        "rto_met": true,
+        "rpo_met": true
+      }
+    }
+  ]
+}

@@ -114,6 +114,8 @@ function reviewControls(id) {
 
 function showRequests(data) {
   get('#usage').textContent = `${data.plan} · ${data.open} of ${data.limit} open requests`;
+  const heading = profile.role === 'employee' ? 'My requests' : 'Review queue';
+  get('#queue-title').textContent = `${heading} (${data.requests.length})`;
   const list = get('#request-list');
   list.replaceChildren();
   if (!data.requests.length) {
@@ -129,7 +131,7 @@ function showRequests(data) {
     route.append(reviewStep(item.manager_name, item.manager_decision, item.manager_note),
       reviewStep(item.it_team, item.it_decision, item.it_note, item.manager_decision === 'reject'));
     card.append(heading, element('p', `${item.employee_name} · ${item.employee_id} · ${item.office}, ${item.region}`, 'request-meta'),
-      element('p', item.reason), route);
+      element('p', `Request ID ${item.id}`, 'request-meta'), element('p', item.reason), route);
     const canAct = (profile.role === 'manager' && item.status === 'pending_manager') ||
                    (profile.role === 'it' && item.status === 'pending_it');
     if (canAct) card.append(reviewControls(item.id));

@@ -4,3 +4,5 @@
 !accounts.json
 !public/
 !public/**
+!tools/
+!tools/snapshot.py

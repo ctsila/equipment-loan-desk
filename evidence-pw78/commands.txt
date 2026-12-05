@@ -1,0 +1,117 @@
+$ docker version --format '{{json .}}'
+{"Client":{"Version":"29.9.3","ApiVersion":"1.56","DefaultAPIVersion":"1.56","GitCommit":"5457199aa57c45e990c59c89cab5f02b817238d7","GoVersion":"go1.26.10","Os":"linux","Arch":"amd64","BuildTime":"Thu Nov  5 19:25:33 2026","Context":"default"},"Server":{"Platform":{"Name":""},"Version":"29.9.3","ApiVersion":"1.56","MinAPIVersion":"1.40","Os":"linux","Arch":"amd64","Components":[{"Name":"Engine","Version":"29.9.3","Details":{"ApiVersion":"1.56","Arch":"amd64","BuildTime":"Thu Nov  5 19:25:33 2026","Experimental":"false","GitCommit":"70efc0e31da3a115fc87574d1b786fa2b867c346","GoVersion":"go1.26.10","KernelVersion":"6.18.58-0-virt","MinAPIVersion":"1.40","Module":"github.com/moby/moby/v2","ModuleVersion":"v2.0.0+unknown","Os":"linux"}},{"Name":"containerd","Version":"v2.3.7","Details":{"GitCommit":"6f589cf13dc01a5b493911355427e05b2ff005d7"}},{"Name":"runc","Version":"1.4.3","Details":{"GitCommit":"bb14dabeb7185bb72c8c86735d090dcb20f36587"}},{"Name":"docker-init","Version":"0.19.0","Details":{"GitCommit":""}}],"GitCommit":"70efc0e31da3a115fc87574d1b786fa2b867c346","GoVersion":"go1.26.10","KernelVersion":"6.18.58-0-virt","BuildTime":"2026-11-05T19:25:33.000000000+00:00"}}
+
+$ uname -smr
+Linux 6.18.58-0-virt x86_64
+
+$ cat /etc/alpine-release
+3.24.3
+
+$ free -h
+              total        used        free      shared  buff/cache   available
+Mem:           1.9G      162.9M        1.5G      184.0K      232.4M        1.6G
+Swap:          1.9G           0        1.9G
+
+$ python3 --version
+Python 3.14.8
+
+$ docker build --pull=false --network=none -t it-equipment-desk:pw78 .
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 355B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 129B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177
+#4 resolve docker.io/library/python:3.12-slim@sha256:05a994d2344eb364cc186910f4fc8786a38215f39f00d0acc25bff33a08f4177 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 32.59kB done
+#5 DONE 0.0s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] RUN mkdir /data && chown 10001:10001 /data
+#7 CACHED
+
+#8 [4/6] COPY service.py accounts.json ./
+#8 CACHED
+
+#9 [5/6] COPY public/ public/
+#9 DONE 0.1s
+
+#10 [6/6] COPY tools/snapshot.py tools/
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.2s done
+#11 exporting manifest sha256:c2d511664320345fe519d7b147fd842df454397ea86068ebff67e12fab2776fb
+#11 exporting manifest sha256:c2d511664320345fe519d7b147fd842df454397ea86068ebff67e12fab2776fb 0.0s done
+#11 exporting config sha256:91edb850105291f5fdcd28fc20700d2d13a54414e2c9299c22f686f9f0d92a9f 0.0s done
+#11 exporting attestation manifest sha256:2d5695e49b83381aca3906714ee1f31de207a5b4217a08a15b24b1a936880173 0.0s done
+#11 exporting manifest list sha256:f73d3e4adaada681c6df453517d80d7abef14684a00045df9e9d81861a9a18ee 0.0s done
+#11 naming to docker.io/library/it-equipment-desk:pw78 done
+#11 unpacking to docker.io/library/it-equipment-desk:pw78 0.0s done
+#11 DONE 0.3s
+
+$ docker image inspect it-equipment-desk:pw78 --format '{{.Id}}'
+sha256:f73d3e4adaada681c6df453517d80d7abef14684a00045df9e9d81861a9a18ee
+
+$ docker run --detach --name itdesk78-20261205184638-live --publish 8080:8080 --mount source=itdesk78-20261205184638-live-data,target=/data it-equipment-desk:pw78
+d2687dc0a2a1ad297602e81bfa1e24753eab4b58da6057117979234d068bb443
+
+$ docker exec itdesk78-20261205184638-live python --version
+Python 3.12.16
+
+$ docker exec itdesk78-20261205184638-live python -c 'import sqlite3; print(sqlite3.sqlite_version)'
+3.46.1
+
+$ docker run --rm --user 0 --mount source=itdesk78-20261205184638-live-data,target=/source,readonly --mount type=bind,src=/home/student/it-desk-pw78/runs/browser-01/backups,target=/backup it-equipment-desk:pw78 python tools/snapshot.py backup /source/requests.sqlite /backup/equipment.sql
+{
+  "format": "SQLite SQL dump",
+  "snapshot_utc": "2026-12-05T18:47:02.934704+00:00",
+  "backup_completed_utc": "2026-12-05T18:47:02.938858+00:00",
+  "source": "/source/requests.sqlite",
+  "bytes": 2310,
+  "sha256": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+  "record_count": 5,
+  "request_ids": [
+    "0d2f9aaa3b074bbe93870809beca23aa",
+    "786686192928454c9ea9a37a55976e4a",
+    "96d1dc4070e544c799d367f75065f14e",
+    "97901eb0ecff45bc9fcb5ad63d273c43",
+    "af85ccd61a4e45b387029fbeb70aa27a"
+  ]
+}
+
+$ docker stop itdesk78-20261205184638-live
+itdesk78-20261205184638-live
+
+$ docker run --detach --name itdesk78-20261205184638-empty --publish 8080:8080 --mount source=itdesk78-20261205184638-empty-data,target=/data it-equipment-desk:pw78
+0f009582aaf04b0d4357b91ed45f886fa6dbc6cce3cad7d59b6dc4f660884c47
+
+$ docker stop itdesk78-20261205184638-empty
+itdesk78-20261205184638-empty
+
+$ docker run --rm --user 0 --mount source=itdesk78-20261205184638-restored-data,target=/data --mount type=bind,src=/home/student/it-desk-pw78/runs/browser-01/backups,target=/backup,readonly it-equipment-desk:pw78 python tools/snapshot.py restore /backup/equipment.sql /data/requests.sqlite
+{
+  "restored_utc": "2026-12-05T18:47:25.065434+00:00",
+  "record_count": 5,
+  "sha256_verified": "fe89231375b643acaafda599762031e9790c54ec659bb86a5ba3226c4fbc92ed",
+  "integrity_check": "ok",
+  "destination": "/data/requests.sqlite"
+}
+
+$ docker run --detach --name itdesk78-20261205184638-restored --publish 8080:8080 --mount source=itdesk78-20261205184638-restored-data,target=/data it-equipment-desk:pw78
+3848457b248ac1394d6347284170d0d1fa8ff70a23de51166293f3b96c4e8793
+
